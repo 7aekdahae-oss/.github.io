@@ -1,0 +1,680 @@
+/* 웹폰트 불러오기 */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+/* 기본 초기화 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   상단 메인 영역 (1·2·3페이지 공통)
+   ========================================= */
+.archive-container {
+  width: 100%;
+  max-width: 1800px;
+  height: 100vh;
+  min-height: 700px;
+  margin: 0 auto;
+  padding: 3.5vh 3.8vw 3vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 1. 상단 4단 그리드 */
+.archive-header {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 2.8vw;
+  margin-bottom: 3vh;
+  align-items: start;
+}
+
+.sub-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #777777;
+  margin-bottom: 6px;
+}
+
+.title-col h1 {
+  font-size: clamp(20px, 1.5vw, 27px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.desc-col p {
+  font-size: clamp(11.5px, 0.8vw, 13.5px);
+  color: #333333;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+/* 2. 중앙 와이드 이미지 영역 */
+.archive-visual {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  margin: 2vh 0 2.5vh;
+  overflow: hidden;
+  background-color: #f4f1ea;
+}
+
+.archive-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* 이미지 좌측 하단 페이지 이동 도트 */
+.page-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  display: flex;
+  gap: 9px;
+  z-index: 10;
+}
+
+.dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.dot:hover {
+  transform: scale(1.25);
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.dot.active {
+  background-color: #111111;
+  border-color: #ffffff;
+  transform: scale(1.15);
+}
+
+/* 3. 하단 푸터 */
+.archive-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 18px;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  color: #999999;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a.active {
+  color: #111111;
+}
+
+/* =========================================
+   [공통 스크롤 영역 규격]: 1·2·3페이지 비율 및 한 화면 맞춤 통일
+   ========================================= */
+.archive-deconstruct,
+.keto-anatomy-section,
+.mini-prep-section {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 5vh 3.8vw 6vh;
+  border-top: 1px solid #111111;
+}
+
+.deconstruct-header {
+  text-align: center;
+  margin-bottom: 4vh;
+}
+
+.deconstruct-header h2 {
+  font-size: clamp(20px, 1.55vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* =========================================
+   [1페이지 스크롤]: 중앙 김밥 & 주변 재료 배치
+   ========================================= */
+.deconstruct-stage {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.center-gimbap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.center-gimbap img {
+  width: clamp(320px, 23vw, 390px);
+  height: clamp(320px, 23vw, 390px);
+  object-fit: contain;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.center-gimbap img:hover {
+  transform: scale(1.03);
+}
+
+.center-caption {
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #333333;
+}
+
+.ing-card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.4vw, 22px);
+  width: clamp(310px, 26vw, 400px);
+  transition: transform 0.25s ease;
+}
+
+.ing-card:hover {
+  transform: translateY(-4px);
+}
+
+.ing-card img {
+  width: clamp(105px, 8.2vw, 140px);
+  height: clamp(115px, 8.8vw, 140px);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ing-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ing-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: #999999;
+  margin-bottom: 3px;
+}
+
+.ing-text strong {
+  font-size: clamp(12px, 0.9vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.ing-text p {
+  font-size: clamp(11px, 0.8vw, 12.5px);
+  color: #666666;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.pos-1, .pos-2, .pos-3 {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.pos-1 { top: 10px;    left: 3.5%; }
+.pos-2 { top: 50%;     left: 0; transform: translateY(-50%); }
+.pos-3 { bottom: 10px; left: 3.5%; }
+
+.pos-4 { top: 10px;    right: 3.5%; }
+.pos-5 { top: 50%;     right: 0; transform: translateY(-50%); }
+.pos-6 { bottom: 10px; right: 3.5%; }
+
+.pos-2:hover, .pos-5:hover {
+  transform: translateY(calc(-50% - 4px));
+}
+
+/* =========================================
+   [2페이지 스크롤]: 반분할 텍스처 블록 + 성분 지시선
+   ========================================= */
+.keto-stage {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.keto-split-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 3.5vw;
+  align-items: center;
+}
+
+.keto-capsule-visual {
+  width: 420px;
+  height: 440px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  border-radius: 52px 52px 88px 88px;
+  overflow: hidden;
+}
+
+.capsule-left {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f4efe0;
+}
+
+.capsule-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.35);
+  transform-origin: center center;
+}
+
+.capsule-right {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.strip-slice {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f4f4f4;
+}
+
+.strip-slice img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.strip-slice:hover img {
+  transform: scale(1.06);
+}
+
+.keto-callout-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 440px;
+  padding: 4px 0;
+}
+
+.keto-callout-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.keto-callout-item .pointer-line {
+  width: 110px;
+  min-width: 110px;
+  height: 24px;
+  flex: 0 0 110px;
+  margin-top: 2px;
+}
+
+.keto-callout-item .pointer-line polyline {
+  stroke: #111111;
+  stroke-width: 1px;
+  fill: none;
+}
+
+.callout-text strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.callout-text p {
+  font-size: 12px;
+  color: #555555;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+/* =========================================
+   [3페이지 스크롤]: 꼬마김밥 만드는 법 2단 레이아웃
+   ========================================= */
+.prep-stage {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.prep-split-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 4vw;
+  align-items: start;
+}
+
+.prep-visual-box {
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prep-visual-box img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  display: block;
+  background-color: #f4f4f4;
+  border: 1px solid #eeeeee;
+}
+
+.visual-caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #888888;
+  letter-spacing: 0.04em;
+  padding-top: 2px;
+}
+
+.prep-instructions {
+  display: flex;
+  flex-direction: column;
+  height: 440px;
+  justify-content: space-between;
+}
+
+.inst-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #111111;
+  margin-bottom: 14px;
+}
+
+.inst-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.01em;
+}
+
+.inst-meta {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #888888;
+  letter-spacing: 0.05em;
+}
+
+.inst-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 38px);
+  justify-content: space-between;
+}
+
+.inst-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.inst-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.step-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: 0.04em;
+  padding-top: 1px;
+  min-width: 24px;
+}
+
+.step-content strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 3px;
+}
+
+.step-content p {
+  font-size: 11.5px;
+  color: #555555;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* =========================================
+   하단 이전/다음 페이지 이동 푸터 & 좌측 플로팅 네비
+   ========================================= */
+.page-nav {
+  position: fixed;
+  left: 32px;
+  bottom: 32px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.page-nav a {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #bbbbbb;
+  transition: color 0.2s ease;
+}
+
+.page-nav a:hover,
+.page-nav a.active {
+  color: #111111;
+}
+
+.page-footer {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 3vh 3.8vw 5vh;
+  border-top: 1px solid #eeeeee;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.page-footer a {
+  text-decoration: none;
+  color: #111111;
+}
+
+.page-footer a:hover {
+  opacity: 0.6;
+}
+
+/* 작은 PC 화면 대응 */
+@media (max-width: 1024px) {
+  .archive-header {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .archive-visual {
+    height: 50vh;
+  }
+}
+
+/* =========================================================
+   [1·2·3페이지 스크롤 섹션 100vh 한 화면 맞춤 & 비율 통일]
+   ========================================================= */
+
+.archive-deconstruct,
+.keto-anatomy-section,
+.mini-prep-section {
+  width: 100%;
+  max-width: 1800px;
+  min-height: 100vh; /* 스크롤 시 한 화면 전체를 차지 */
+  margin: 0 auto;
+  padding: 5vh 3.8vw;
+  border-top: 1px solid #111111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* 위아래 여백 균등 배분으로 잘림 원천 차단 */
+  box-sizing: border-box;
+}
+
+/* 2. 상단 타이틀
+.deconstruct-header {
+  text-align: center;
+  margin-bottom: 5vh;
+}
+
+/* 3. 1·2·3페이지 내부 콘텐츠 스테이지 가로 폭 */
+.deconstruct-stage,
+.keto-stage,
+.prep-stage {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* 4. 1페이지 내부 무대 높이) */
+.deconstruct-stage {
+  height: 520px;
+}
+
+/* 5. 2·3페이지 좌우 2단 그리드 비율 및 간격 */
+.keto-split-grid,
+.prep-split-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 5vw; /* 좌우 덩어리가 너무 멀어 보이지 않도록 균형 잡힌 간격 */
+  align-items: center;
+}
+
+.keto-capsule-visual,
+.prep-visual-box {
+  width: 420px;
+}
+
+/* 6. 2·3페이지 좌우 높이 동일 */
+.keto-capsule-visual,
+.keto-callout-list,
+.prep-visual-box img,
+.prep-instructions {
+  height: 440px;
+}
+
+/* 7. 3페이지 6단계 텍스트 정리 */
+.prep-instructions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.inst-header {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.inst-list {
+  height: calc(100% - 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+}
+
+.inst-list li {
+  padding-bottom: 8px;
+}
+
+.step-content strong {
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.step-content p {
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   [스크롤 섹션 제목 크기 축소 & 제목-콘텐츠 간격 확장]
+   ========================================================= */
+
+.deconstruct-header {
+  margin-bottom: 8vh;
+}
+
+.deconstruct-header .sub-label {
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+
+/* 메인 제목 크기 
+.deconstruct-header h2 {
+  font-size: clamp(18px, 1.3vw, 22px);
+}
+
+/* 콘텐츠 높이 */
+.keto-capsule-visual,
+.keto-callout-list,
+.prep-visual-box img,
+.prep-instructions {
+  height: 430px;
+}
