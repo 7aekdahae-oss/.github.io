@@ -354,17 +354,35 @@ body {
 }
 
 .keto-callout-item .pointer-line {
+  position: relative;
+  display: block;
   width: 110px;
   min-width: 110px;
   height: 24px;
   flex: 0 0 110px;
   margin-top: 2px;
+  background: radial-gradient(circle, #111111 2px, transparent 2.5px) left center / 8px 8px no-repeat;
 }
 
-.keto-callout-item .pointer-line polyline {
-  stroke: #111111;
-  stroke-width: 1px;
-  fill: none;
+.keto-callout-item .pointer-line::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  border-top: 1px solid #111111;
+}
+
+.keto-callout-item .pointer-line::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background-color: #111111;
 }
 
 .callout-text strong {
@@ -576,7 +594,7 @@ body {
   box-sizing: border-box;
 }
 
-/* 2. 상단 타이틀
+/* 2. 상단 타이틀 */
 .deconstruct-header {
   text-align: center;
   margin-bottom: 5vh;
@@ -666,7 +684,7 @@ body {
   margin-bottom: 4px;
 }
 
-/* 메인 제목 크기 
+/* 메인 제목 크기 */
 .deconstruct-header h2 {
   font-size: clamp(18px, 1.3vw, 22px);
 }
@@ -678,3 +696,792 @@ body {
 .prep-instructions {
   height: 430px;
 }
+
+/* ===== 1페이지 추가 섹션 ===== */
+.archive-taste,
+.archive-pairing,
+.archive-next {
+  width: 100%;
+  max-width: 1800px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 5vh 3.8vw;
+  border-top: 1px solid #111111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.taste-stage,
+.pairing-stage,
+.next-stage {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.chip-egg { background-color: #F2D16B; }
+.chip-carrot { background-color: #E8772E; }
+.chip-spinach { background-color: #4F7A3A; }
+.chip-radish { background-color: #F7E23A; }
+.chip-burdock { background-color: #6B4A2F; }
+.chip-rice { background-color: #F6F3EA; }
+.share-egg { width: 46%; }
+
+/* 어울리는 한 상 */
+.pairing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.5vw;
+}
+
+.pairing-card {
+  min-height: 220px;
+  padding-top: 18px;
+  border-top: 1px solid #111111;
+}
+
+.pairing-card strong {
+  display: block;
+  font-size: clamp(16px, 1.2vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.pairing-en {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #777777;
+  margin-bottom: 18px;
+}
+
+.pairing-card p {
+  font-size: clamp(11.5px, 0.8vw, 13.5px);
+  color: #555555;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+/* 다른 김밥 보기 */
+.next-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5vw;
+}
+
+.next-card {
+  display: block;
+  text-decoration: none;
+  color: #111111;
+}
+
+.next-img {
+  width: 100%;
+  height: clamp(240px, 38vh, 400px);
+  overflow: hidden;
+  background-color: #f4f1ea;
+}
+
+.next-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.next-card:hover .next-img img {
+  transform: scale(1.05);
+}
+
+.next-text {
+  padding-top: 14px;
+}
+
+.next-num {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #999999;
+  margin-bottom: 3px;
+}
+
+.next-text strong {
+  display: block;
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+.next-text p {
+  font-size: clamp(11px, 0.8vw, 12.5px);
+  color: #666666;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* 작은 PC 화면 대응 */
+@media (max-width: 1024px) {
+  .taste-grid,
+  .pairing-grid,
+  .next-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .taste-balance,
+  .taste-grid .prep-instructions {
+    height: auto;
+    gap: 24px;
+  }
+
+  .balance-list {
+    height: auto;
+    gap: 18px;
+  }
+
+  .taste-grid .inst-list {
+    height: auto;
+    gap: 14px;
+  }
+
+  .pairing-card {
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+}
+
+/* ===== 2페이지 추가 섹션 ===== */
+.archive-compare,
+.archive-numbers {
+  width: 100%;
+  max-width: 1800px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 5vh 3.8vw;
+  border-top: 1px solid #111111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.compare-stage,
+.numbers-stage {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* 클래식 vs 키토 표 */
+.compare-head,
+.compare-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 1fr;
+  gap: 3vw;
+  align-items: center;
+}
+
+.compare-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #111111;
+}
+
+.compare-col strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #111111;
+}
+
+.compare-col span {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #888888;
+}
+
+.compare-list {
+  list-style: none;
+}
+
+.compare-row {
+  padding: 2.2vh 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.compare-row:last-child {
+  border-bottom: none;
+}
+
+.compare-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #999999;
+}
+
+.compare-row p {
+  font-size: clamp(12px, 0.9vw, 14px);
+  color: #666666;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.compare-row p.is-keto {
+  color: #111111;
+  font-weight: 700;
+}
+
+/* 숫자로 보는 키토 */
+.numbers-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 5vw;
+  align-items: center;
+}
+
+.numbers-visual {
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.numbers-visual img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  display: block;
+  background-color: #f4f4f4;
+  border: 1px solid #eeeeee;
+}
+
+.numbers-info {
+  display: flex;
+  flex-direction: column;
+  height: 430px;
+  justify-content: space-between;
+}
+
+.numbers-info .inst-header {
+  margin-bottom: 0;
+}
+
+.share-bar {
+  height: 14px;
+  background-color: #eeeeee;
+}
+
+.share-egg {
+  display: block;
+  height: 100%;
+  background-color: #111111;
+}
+
+.share-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #111111;
+}
+
+.share-labels span:last-child {
+  color: #999999;
+}
+
+.figure-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2vw;
+}
+
+.figure-item {
+  padding-top: 14px;
+  border-top: 1px solid #111111;
+}
+
+.figure-item strong {
+  display: block;
+  font-size: clamp(30px, 3vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.figure-item span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #777777;
+  margin-bottom: 10px;
+}
+
+.figure-item p {
+  font-size: clamp(11px, 0.8vw, 12.5px);
+  color: #555555;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+/* 작은 PC 화면 대응 */
+@media (max-width: 1024px) {
+  .compare-head,
+  .compare-row {
+    grid-template-columns: 90px 1fr 1fr;
+    gap: 16px;
+  }
+
+  .numbers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .numbers-visual {
+    width: 100%;
+  }
+
+  .numbers-info {
+    height: auto;
+    gap: 28px;
+  }
+}
+
+/* ===== 3페이지 추가 섹션 ===== */
+.archive-spec,
+.archive-ingredients {
+  width: 100%;
+  max-width: 1800px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 5vh 3.8vw;
+  border-top: 1px solid #111111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.spec-stage,
+.ingredients-stage {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* 규격 도면 + 규격표 */
+.spec-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 5vw;
+  align-items: center;
+}
+
+.spec-visual {
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spec-drawing {
+  position: relative;
+  width: 420px;
+  height: 430px;
+  border: 1px solid #eeeeee;
+  background-color: #ffffff;
+}
+
+/* 단면 원 (지름 70px) */
+.draw-circle {
+  position: absolute;
+  top: 70px;
+  left: 110px;
+  width: 70px;
+  height: 70px;
+  border: 1.5px solid #111111;
+  border-radius: 50%;
+}
+
+.draw-circle::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed #999999;
+  border-radius: 50%;
+}
+
+.draw-circle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background-color: #111111;
+  border-radius: 50%;
+}
+
+/* 지름 치수선 */
+.dim-v {
+  position: absolute;
+  top: 70px;
+  left: 215px;
+  width: 0;
+  height: 70px;
+  border-left: 1px solid #111111;
+}
+
+.dim-v::before,
+.dim-v::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  width: 10px;
+  border-top: 1px solid #111111;
+}
+
+.dim-v::before { top: 0; }
+.dim-v::after { bottom: -1px; }
+
+.dim-v-label {
+  position: absolute;
+  top: 97px;
+  left: 228px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #111111;
+}
+
+/* 측면 김밥 (길이 300px : 지름 70px = 95 : 22) */
+.draw-roll {
+  position: absolute;
+  top: 210px;
+  left: 60px;
+  width: 300px;
+  height: 70px;
+  border: 1.5px solid #111111;
+  border-radius: 35px;
+}
+
+/* 길이 치수선 */
+.dim-h {
+  position: absolute;
+  top: 312px;
+  left: 60px;
+  width: 300px;
+  height: 0;
+  border-top: 1px solid #111111;
+}
+
+.dim-h::before,
+.dim-h::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  height: 10px;
+  border-left: 1px solid #111111;
+}
+
+.dim-h::before { left: 0; }
+.dim-h::after { right: -1px; }
+
+.dim-h-label {
+  position: absolute;
+  top: 326px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #111111;
+}
+
+/* 규격표 */
+.spec-info {
+  display: flex;
+  flex-direction: column;
+  height: 430px;
+}
+
+.spec-list {
+  list-style: none;
+  height: calc(100% - 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 2vw;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.spec-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #999999;
+}
+
+.spec-row p {
+  font-size: clamp(12px, 0.9vw, 14px);
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* 준비물 */
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5vh 3.5vw;
+}
+
+.ingredient-card {
+  min-height: 150px;
+  padding-top: 18px;
+  border-top: 1px solid #111111;
+}
+
+.ingredient-card strong {
+  display: block;
+  font-size: clamp(16px, 1.2vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.ingredient-en {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #777777;
+  margin-bottom: 14px;
+}
+
+.ingredient-card p {
+  font-size: clamp(11.5px, 0.8vw, 13.5px);
+  color: #555555;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+/* 작은 PC 화면 대응 */
+@media (max-width: 1024px) {
+  .spec-grid,
+  .ingredient-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-visual,
+  .spec-drawing {
+    width: 100%;
+  }
+
+  .spec-info {
+    height: auto;
+    gap: 20px;
+  }
+
+  .spec-list {
+    height: auto;
+    gap: 14px;
+  }
+
+  .ingredient-card {
+    min-height: 0;
+    padding-bottom: 12px;
+  }
+}
+
+/* ===== 1페이지 색 팔레트 ===== */
+.archive-palette {
+  width: 100%;
+  max-width: 1800px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 5vh 3.8vw;
+  border-top: 1px solid #111111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.palette-stage {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.palette-row {
+  display: flex;
+  gap: 10px;
+  height: 470px;
+}
+
+.palette-chip {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transition: flex 0.35s ease;
+}
+
+.palette-chip:hover {
+  flex: 2 1 0;
+}
+
+.chip-color {
+  display: block;
+  flex: 1;
+  border: 1px solid #eeeeee;
+}
+
+.chip-info {
+  padding-top: 12px;
+}
+
+.chip-num {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #999999;
+  margin-bottom: 3px;
+}
+
+.chip-info strong {
+  display: block;
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #111111;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip-info p {
+  font-size: clamp(11px, 0.8vw, 12.5px);
+  color: #666666;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.chip-hex {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #777777;
+}
+
+
+@media (max-width: 1024px) {
+  .palette-row {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .palette-chip,
+  .palette-chip:hover {
+    flex: 1 1 30%;
+  }
+
+  .chip-color {
+    min-height: 160px;
+  }
+}
+
+/* =========================================
+   텍스트 크기 키우기 (덮어쓰기)
+   ========================================= */
+
+/* 공통 라벨 */
+.sub-label,
+.deconstruct-header .sub-label { font-size: 12px; }
+.visual-caption,
+.inst-meta,
+.pairing-en,
+.ingredient-en,
+.compare-col span,
+.figure-item span { font-size: 12px; }
+
+/* 상단 메인 */
+.title-col h1 { font-size: clamp(26px, 2vw, 36px); }
+.desc-col p { font-size: clamp(14px, 1vw, 16px); }
+.archive-footer { font-size: 15px; }
+.footer-nav a { font-size: 14px; }
+
+/* 섹션 제목 */
+.deconstruct-header h2 { font-size: clamp(24px, 1.7vw, 32px); }
+
+/* 1페이지 */
+.ing-num,
+.center-caption { font-size: 13px; }
+.ing-text strong { font-size: clamp(14px, 1vw, 17px); }
+.ing-text p { font-size: clamp(13px, 0.95vw, 15px); }
+
+/* 2페이지 */
+.callout-text strong { font-size: 15px; }
+.callout-text p { font-size: 14px; }
+.keto-callout-list { height: auto; gap: 22px; justify-content: center; }
+.compare-label,
+.share-labels { font-size: 13px; }
+.compare-col strong { font-size: 17px; }
+.compare-row p,
+.figure-item p { font-size: clamp(14px, 1vw, 16px); }
+
+/* 3페이지 */
+.inst-title { font-size: 17px; }
+.step-num { font-size: 13px; }
+.step-content strong { font-size: 15px; }
+.step-content p { font-size: 13.5px; line-height: 1.5; }
+.prep-instructions,
+.inst-list { height: auto; }
+.inst-list { gap: 14px; }
+.spec-label { font-size: 13px; }
+.spec-row p { font-size: clamp(14px, 1vw, 16px); }
+
+/* 카드류 */
+.pairing-card strong,
+.ingredient-card strong { font-size: clamp(20px, 1.5vw, 26px); }
+.pairing-card p,
+.ingredient-card p { font-size: clamp(14px, 1vw, 16px); }
+.next-num { font-size: 13px; }
+.next-text strong { font-size: clamp(16px, 1.2vw, 19px); }
+.next-text p { font-size: clamp(13px, 0.95vw, 15px); }
+
+/* 팔레트 */
+.chip-num { font-size: 13px; }
+.chip-info strong { font-size: clamp(12px, 0.9vw, 14px); }
+.chip-info p { font-size: clamp(13px, 0.95vw, 15px); }
+.chip-hex { font-size: 12px; }
